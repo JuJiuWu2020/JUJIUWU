@@ -1,0 +1,2235 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="format-detection" content="telephone=no,email=no,address=no,date=no" />
+  <title>聚久屋蔬食坊｜2026 馬年年菜預購</title>
+
+  <style>
+    :root{
+      --bg:#4b0d12;            /* 深酒紅 */
+      --card:#f6f0e4;          /* 米白卡片 */
+      --card2:#fff7ea;
+      --ink:#1f1a16;           /* 深墨黑 */
+      --muted:#6b5f56;
+      --gold:#c7a76a;          /* 霧金 */
+      --gold2:#ad8f57;
+      --line:rgba(0,0,0,.10);
+      --shadow: 0 12px 30px rgba(0,0,0,.18);
+      --radius: 16px;
+      --radius2: 22px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    /* 絕對禁止藍色字體：iOS 自動把電話/數字變藍 */
+    a, a:visited, a:hover, a:active{ color: inherit !important; text-decoration:none; }
+    input, textarea, button, select{ color: var(--ink); }
+    .no-blue, .no-blue *{
+      -webkit-text-fill-color: var(--ink) !important;
+      color: var(--ink) !important;
+      caret-color: var(--ink);
+    }
+
+    /* 背景窗花 + 馬年剪影（純 CSS 裝飾，不依賴外部圖） */
+    .bg-art{
+      position:fixed; inset:0; pointer-events:none; z-index:0;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(199,167,106,.18), transparent 45%),
+        radial-gradient(circle at 85% 18%, rgba(199,167,106,.14), transparent 50%),
+        radial-gradient(circle at 12% 85%, rgba(199,167,106,.12), transparent 55%),
+        radial-gradient(circle at 90% 88%, rgba(199,167,106,.10), transparent 55%),
+        linear-gradient(to bottom, rgba(0,0,0,.18), rgba(0,0,0,.35));
+      opacity:1;
+    }
+    .bg-art::before{
+      content:"";
+      position:absolute; inset:-20px;
+      background-image:
+        repeating-linear-gradient(45deg, rgba(199,167,106,.08) 0 1px, transparent 1px 14px),
+        repeating-linear-gradient(-45deg, rgba(199,167,106,.06) 0 1px, transparent 1px 18px);
+      opacity:.20;
+      mix-blend-mode: overlay;
+      filter: blur(.2px);
+    }
+    .bg-art::after{
+      /* 金色奔馬剪影：用 CSS 近似形狀 + 透明度，不影響閱讀 */
+      content:"";
+      position:absolute;
+      width:520px; height:520px;
+      right:-160px; top: 40px;
+      opacity:.22;
+      background:
+        radial-gradient(circle at 35% 45%, rgba(199,167,106,.80) 0 22%, transparent 23%),
+        radial-gradient(circle at 58% 44%, rgba(199,167,106,.75) 0 18%, transparent 19%),
+        radial-gradient(circle at 43% 66%, rgba(199,167,106,.70) 0 16%, transparent 17%),
+        radial-gradient(circle at 62% 66%, rgba(199,167,106,.68) 0 14%, transparent 15%),
+        radial-gradient(circle at 50% 20%, rgba(199,167,106,.60) 0 10%, transparent 11%),
+        linear-gradient(135deg, rgba(199,167,106,.55), rgba(199,167,106,.05));
+      border-radius: 40% 60% 55% 45% / 45% 50% 50% 55%;
+      filter: blur(.4px);
+    }
+
+    .wrap{ position:relative; z-index:1; max-width: 980px; margin: 0 auto; padding: 18px 14px 120px; }
+    .topbar{
+      display:flex; align-items:flex-start; justify-content:space-between; gap:12px;
+      margin-top: 6px;
+    }
+    .brand{
+      display:flex; flex-direction:column; gap:6px;
+      user-select:none;
+    }
+    .brand h1{
+      margin:0;
+      font-size: 32px;
+      line-height:1.12;
+      letter-spacing:1.2px;
+      color: var(--card,#F7F1E8);
+      font-weight:1000;
+      font-family: "Noto Serif TC","Songti TC","STSong","PMingLiU","Microsoft JhengHei",serif;
+      background: linear-gradient(180deg, rgba(246,240,228,1), rgba(199,167,106,.92));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow:
+        0 2px 10px rgba(0,0,0,.25),
+        0 1px 0 rgba(255,255,255,.20);
+    }
+    .brand .sub{
+      font-size: 13.5px;
+      color: rgba(246,240,228,.90);
+      line-height:1.5;
+      letter-spacing: .3px;
+      text-shadow: 0 1px 8px rgba(0,0,0,.18)
+    }
+    .pill{
+      display:inline-flex; align-items:center; gap:8px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      background: rgba(246,240,228,.12);
+      border: 1px solid rgba(246,240,228,.22);
+      color: rgba(246,240,228,.92);
+      font-size: 12px;
+      white-space:nowrap;
+    }
+    .pill b{ color: var(--card); font-weight: 700; }
+    .btnGhost{
+      appearance:none; border:1px solid rgba(246,240,228,.25);
+      background: rgba(246,240,228,.10);
+      color: rgba(246,240,228,.95);
+      padding: 8px 10px; border-radius: 999px;
+      font-size:12px; cursor:pointer;
+    }
+    .btnGhost:active{ transform: translateY(1px); }
+
+    .card{
+      background: var(--card);
+      border-radius: var(--radius2);
+      box-shadow: var(--shadow);
+      padding: 16px;
+      border: 1px solid rgba(0,0,0,.06);
+    }
+    .card + .card{ margin-top: 12px; }
+    .grid{
+      display:grid; gap:12px;
+    }
+    @media (min-width: 860px){
+      .grid.two{ grid-template-columns: 1.1fr .9fr; align-items:start; }
+    }
+
+    .sectionTitle{
+      display:flex; align-items:baseline; justify-content:space-between; gap:10px;
+      margin-bottom: 10px;
+    }
+    .sectionTitle h2{
+      margin:0; font-size: 18px;
+      letter-spacing:.4px;
+    }
+    .hint{ color: var(--muted); font-size: 12px; line-height:1.4; }
+
+    label{ font-size: 12px; color: var(--muted); display:block; margin-bottom: 6px; }
+    input[type="text"], input[type="tel"], input[type="number"], textarea, select{
+      width:100%;
+      padding: 12px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(0,0,0,.12);
+      background: rgba(255,255,255,.60);
+      outline:none;
+      font-size: 15px;
+    }
+    textarea{ min-height: 84px; resize: vertical; }
+
+    .row{ display:grid; grid-template-columns: 1fr 1fr; gap:10px; }
+    @media (max-width: 420px){ .row{ grid-template-columns:1fr; } }
+
+    .divider{ height:1px; background: var(--line); margin: 12px 0; }
+
+    .catBlock{
+      background: rgba(255,255,255,.52);
+      border: 1px solid rgba(0,0,0,.08);
+      border-radius: 18px;
+      padding: 12px;
+    }
+    .catHead{
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+      margin-bottom: 10px;
+    }
+    .catHead .name{
+      font-size: 15px; font-weight: 800;
+      color: #2a201b;
+      letter-spacing:.2px;
+    }
+    .tag{
+      font-size: 11px; padding: 4px 8px; border-radius: 999px;
+      background: rgba(199,167,106,.18);
+      border: 1px solid rgba(199,167,106,.35);
+      color: #5b4522;
+      white-space:nowrap;
+    }
+
+    .plist{ display:flex; flex-direction:column; gap:10px; }
+    .pitem{
+      display:grid;
+      grid-template-columns: 64px 1fr auto;
+      gap: 10px;
+      align-items:center;
+      padding: 10px;
+      border-radius: 16px;
+      background: rgba(255,255,255,.62);
+      border: 1px solid rgba(0,0,0,.07);
+    }
+    .pimg{
+      width:64px; height:64px;
+      border-radius: 14px;
+      background: rgba(0,0,0,.06);
+      border: 1px solid rgba(0,0,0,.08);
+      overflow:hidden;
+      display:flex; align-items:center; justify-content:center;
+    }
+    .pimg img{ width:100%; height:100%; object-fit:cover; display:block; }
+    .pmeta .pname{ font-size: 14px; font-weight: 800; margin:0; line-height:1.25; }
+    .pmeta .pprice{ font-size: 13px; color: #5b4522; margin-top: 4px; }
+    .pmeta .pdesc{
+      font-size: 12px; color: var(--muted); margin-top: 6px; line-height:1.35;
+      white-space: pre-wrap;
+    }
+
+    .qty{
+      display:flex; align-items:center; gap:8px;
+      user-select:none;
+    }
+    .qbtn{
+      width:38px; height:38px;
+      border-radius: 14px;
+      border: 1px solid rgba(0,0,0,.12);
+      background: rgba(199,167,106,.18);
+      color: #3a2a12;
+      font-size: 18px;
+      cursor:pointer;
+    }
+    .qbtn:active{ transform: translateY(1px); }
+    .qnum{
+      min-width: 28px;
+      text-align:center;
+      font-weight: 900;
+      color:#2b2118;
+    }
+
+    .btn{
+      appearance:none;
+      border: none;
+      background: linear-gradient(180deg, var(--gold), var(--gold2));
+      color: #2c1f10;
+      font-weight: 900;
+      padding: 12px 14px;
+      border-radius: 16px;
+      cursor:pointer;
+      box-shadow: 0 10px 18px rgba(0,0,0,.18);
+    }
+    .btn:disabled{
+      opacity: .55; cursor:not-allowed; transform:none;
+    }
+    .btnSecondary{
+      appearance:none;
+      border:1px solid rgba(0,0,0,.14);
+      background: rgba(255,255,255,.55);
+      color: #2b2118;
+      font-weight: 800;
+      padding: 10px 12px;
+      border-radius: 16px;
+      cursor:pointer;
+    }
+    .btnSmall{
+      padding: 8px 10px;
+      border-radius: 14px;
+      font-size: 12px;
+      font-weight: 900;
+      box-shadow: none;
+    }
+    .btnDanger{
+      background: linear-gradient(180deg, #e27b7b, #c95b5b);
+      color:#2b0f0f;
+    }
+
+    /* 底部固定總金額 */
+    .bottomBar{
+      position:fixed; left:0; right:0; bottom:0;
+      padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+      background: rgba(246,240,228,.92);
+      border-top: 1px solid rgba(0,0,0,.10);
+      backdrop-filter: blur(10px);
+      z-index: 50;
+    }
+    .bottomInner{
+      max-width: 980px; margin: 0 auto;
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+    }
+    .totalBox{
+      display:flex; flex-direction:column; line-height:1.15;
+    }
+    .totalBox .t1{ font-size: 12px; color: var(--muted); }
+    .totalBox .t2{ font-size: 18px; font-weight: 1000; letter-spacing:.2px; }
+
+    /* views */
+    .view{ display:none; }
+    .view.active{ display:block; }
+
+    /* Admin */
+    .adminTop{
+      display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;
+    }
+    .adminTop .left{
+      display:flex; flex-direction:column; gap:6px;
+    }
+    .adminTop .right{
+      display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end;
+    }
+    .mini{
+      font-size:12px; color: var(--muted);
+    }
+    table{
+      width:100%;
+      border-collapse: collapse;
+      background: rgba(255,255,255,.55);
+      border-radius: 16px;
+      overflow:hidden;
+      border: 1px solid rgba(0,0,0,.08);
+    }
+    th, td{
+      padding: 10px 10px;
+      border-bottom: 1px solid rgba(0,0,0,.08);
+      text-align:left;
+      vertical-align: top;
+      font-size: 13px;
+    }
+    th{ background: rgba(199,167,106,.16); font-weight: 1000; color:#2b2118; }
+    tr:last-child td{ border-bottom:none; }
+    .actions{ display:flex; gap:6px; flex-wrap:wrap; }
+
+    .debugBox{
+      background: rgba(0,0,0,.06);
+      border: 1px solid rgba(0,0,0,.10);
+      border-radius: 16px;
+      padding: 12px;
+    }
+    .debugGrid{
+      display:grid; grid-template-columns: 1fr 1fr; gap:8px;
+      font-size: 12px;
+      color: #2b2118;
+    }
+    .debugGrid div{
+      background: rgba(255,255,255,.55);
+      border: 1px solid rgba(0,0,0,.08);
+      border-radius: 14px;
+      padding: 8px;
+    }
+    .statusBadge{
+      display:inline-flex; align-items:center; gap:6px;
+      padding: 4px 10px; border-radius: 999px;
+      background: rgba(255,255,255,.60);
+      border: 1px solid rgba(0,0,0,.10);
+      font-size: 12px;
+    }
+    .ok{ color: #1f5f2d; font-weight: 1000; }
+    .fail{ color: #7b1f1f; font-weight: 1000; }
+    .proc{ color: #5b4522; font-weight: 1000; }
+
+    details summary{ cursor:pointer; font-weight: 900; }
+    textarea.debugJson{
+      width:100%; min-height: 140px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      font-size: 12px;
+    }
+
+    /* Success */
+    .successHeader{
+      display:flex; align-items:flex-start; justify-content:space-between; gap:10px;
+    }
+    .successHeader h2{ margin:0; font-size: 18px; }
+    .badgeOid{
+      display:inline-flex; padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(199,167,106,.20);
+      border: 1px solid rgba(199,167,106,.38);
+      font-weight: 1000;
+      color:#4c371a;
+      font-size: 12px;
+      white-space:nowrap;
+    }
+    .qrBox{
+      margin-top: 10px;
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    .qr{
+      width: 220px; max-width: 100%;
+      border-radius: 18px;
+      border: 1px solid rgba(0,0,0,.10);
+      background: rgba(255,255,255,.70);
+      padding: 10px;
+    }
+
+    .toast{
+      position:fixed; left:50%; bottom: 92px;
+      transform: translateX(-50%);
+      background: rgba(0,0,0,.82);
+      color:#fff;
+      padding: 10px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      opacity:0; pointer-events:none;
+      transition: opacity .18s ease, transform .18s ease;
+      z-index: 999;
+      max-width: 92vw;
+      text-align:center;
+    }
+    .toast.show{
+      opacity:1;
+      transform: translateX(-50%) translateY(-2px);
+    }
+  </style>
+</head>
+
+<body class="no-blue">
+  <div class="bg-art"></div>
+
+  <div class="wrap">
+
+    <div class="topbar">
+      <div class="brand" id="brandTapArea">
+        <h1 id="brandTitle">聚久屋蔬食坊</h1>
+        <div class="sub">2026 馬年・新中式年菜預購登記｜下單後請依匯款資訊完成付款</div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:8px; align-items:flex-end;">
+        <div class="pill">
+          <span>雲端：</span>
+          <b id="cloudModeText">未設定</b>
+        </div>
+        <button class="btnGhost" id="btnManualSync" type="button">從雲端同步</button>
+      </div>
+    </div>
+
+    <!-- Front view -->
+    <div id="view-front" class="view active">
+      <div class="grid two" style="margin-top: 12px;">
+
+        <div class="card">
+          <div class="sectionTitle">
+            <h2>預購登記</h2>
+            <div class="hint">姓名與電話必填｜電話至少 9 碼數字</div>
+          </div>
+
+          <div class="row">
+            <div>
+              <label>姓名（必填）</label>
+              <input id="order-name" type="text" placeholder="請輸入姓名" autocomplete="name" />
+            </div>
+            <div>
+              <label>電話（必填，僅數字）</label>
+              <input id="order-phone" type="tel" inputmode="numeric" pattern="[0-9]*" placeholder="例如：0912345678" autocomplete="tel" />
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div id="frontProducts"></div>
+
+          <div class="divider"></div>
+
+          <button id="btn-submit-order" class="btn" type="button" style="width:100%;">送出訂單</button>
+          <div class="hint" style="margin-top:10px;">
+            ※ 送出後會跳到「訂單完成頁」顯示訂單編號、明細、匯款資訊與 QR Code。
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="sectionTitle">
+            <h2>注意事項</h2>
+            <div class="tag">年菜預購｜必讀事項</div>
+          </div>
+          <div class="hint" style="font-size:13px; line-height:1.7;">
+            (1) 本頁面可加選欲購買商品，底部總金額已依照購選金額自動加總。<br>
+            (2)  <b>送出訂單前請確認商品數量是否正確無誤</b>；若選購完畢欲送出訂單，請點擊下方 <b>送出訂單</b>，後台系統將收到您的訂單。<br>
+            (3) 送出訂單後，將顯示 <b>指定匯款的銀行帳號</b>，請於訂購後 <b>3天內</b> 進行付款，否則將自動取消訂單。<br>
+            (4) 訂單送出後，將顯示 <b>訂單編號、明細</b>，請截圖保存並傳至 <b>聚久屋官方LINE ID:@xlw5017 </b>。
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="hint">
+            限時限量年菜預購：<b>預購時間：2026/01/12~2026/02/04</b>；<b>到店取貨時間：2026/02/13~2026/02/15</b> → 如有特殊備註者請加入 <b>聚久屋官方LINE</b>進行聯絡。
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Success view -->
+    <div id="view-success" class="view">
+      <div class="card" style="margin-top: 12px;">
+        <div class="successHeader">
+          <div>
+            <h2>訂單完成</h2>
+            <div class="hint">請依匯款資訊完成付款，並保留訂單編號以便對帳</div>
+          </div>
+          <div class="badgeOid" id="succ-oid">訂單編號：-</div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div id="succ-details" class="hint" style="font-size:13px; line-height:1.7;"></div>
+
+        <div class="divider"></div>
+
+        <div class="sectionTitle">
+          <h2>匯款資訊</h2>
+          <div class="tag">可由後台修改</div>
+        </div>
+
+        <div id="succ-remitText" class="hint" style="font-size:13px; line-height:1.7; white-space:pre-wrap;"></div>
+
+        <div class="qrBox">
+          <div id="succ-qrWrap"></div>
+        </div>
+
+        <div class="divider"></div>
+
+        <button class="btnSecondary" type="button" id="btnBackToShop" style="width:100%;">返回預購頁</button>
+      </div>
+    </div>
+
+    <!-- Admin view -->
+    <div id="view-admin" class="view">
+      <div class="card" style="margin-top: 12px;">
+        <div class="adminTop">
+          <div class="left">
+            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+              <h2 style="margin:0; font-size:18px;">後台管理</h2>
+              <span class="statusBadge"><span>狀態</span> <span id="dbg-status" class="proc">idle</span></span>
+            </div>
+            <div class="mini">密碼僅前端驗證（2026jjw）｜資料：localStorage +（可選）雲端 Google Sheet</div>
+          </div>
+          <div class="right">
+            <button class="btnSecondary btnSmall" id="btnReturnFront" type="button">完成編輯 / 返回預購單</button>
+            <button class="btnSecondary btnSmall" id="btnInitData" type="button">初始化資料</button>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="grid two">
+          <!-- Left: product CRUD -->
+          <div>
+            <div class="sectionTitle">
+              <h2>商品管理</h2>
+              <div class="hint">新增/編輯/刪除/排序後都會立即刷新前台</div>
+            </div>
+
+            <form id="productForm">
+              <div class="row">
+                <div>
+                  <label>分類（必填）</label>
+                  <select id="pCategory">
+                    <option value="">請選擇</option>
+                    <option>團圓限定組合</option>
+                    <option>幸福加購專區</option>
+                    <option>新春單品料理</option>
+                  </select>
+                </div>
+                <div>
+                  <label>價格（必填）</label>
+                  <input id="pPrice" type="number" inputmode="numeric" min="0" step="1" placeholder="例如：1280" />
+                </div>
+              </div>
+
+              <div style="margin-top:10px;">
+                <label>名稱（必填）</label>
+                <input id="pName" type="text" placeholder="例如：團圓佛跳牆（蔬食）" />
+              </div>
+
+              <div style="margin-top:10px;">
+                <label>描述文字（可多行）</label>
+                <textarea id="pDesc" placeholder="可填食材特色、加熱方式、份量等"></textarea>
+              </div>
+
+              <div class="row" style="margin-top:10px;">
+                <div>
+                  <label>前台是否顯示描述</label>
+                  <select id="pShowDesc">
+                    <option value="false">不顯示</option>
+                    <option value="true">顯示</option>
+                  </select>
+                </div>
+                <div>
+                  <label>照片（可選）</label>
+                  <input id="pPhoto" type="file" accept="image/*" />
+                </div>
+              </div>
+
+              <div class="row" style="margin-top:10px;">
+                <div>
+                  <label>照片壓縮（建議開啟，避免容量太小）</label>
+                  <select id="pCompress">
+                    <option value="on">開啟（建議）</option>
+                    <option value="off">關閉</option>
+                  </select>
+                </div>
+                <div>
+                  <label>壓縮強度</label>
+                  <select id="pQuality">
+                    <option value="0.55">標準（0.55）</option>
+                    <option value="0.4">更省空間（0.4）</option>
+                    <option value="0.7">較清晰（0.7）</option>
+                  </select>
+                </div>
+              </div>
+
+              <div style="display:flex; gap:10px; margin-top:12px; flex-wrap:wrap;">
+                <button id="btnAddProduct" class="btn" type="submit">新增商品</button>
+                <button id="btnCancelEdit" class="btnSecondary" type="button" style="display:none;">取消編輯</button>
+              </div>
+
+              <div class="hint" style="margin-top:10px;">
+                ※ 若「新增商品」長時間停在處理中，通常是照片過大或壓縮/讀檔卡住。這版已加上 timeout 與錯誤回復。
+              </div>
+            </form>
+
+            <div class="divider"></div>
+
+            <div class="sectionTitle">
+              <h2>商品列表（含排序）</h2>
+              <div class="hint">前台順序 = 後台排序順序</div>
+            </div>
+
+            <div id="adminProducts"></div>
+          </div>
+
+          <!-- Right: Cloud + settings + debug -->
+          <div>
+            <div class="sectionTitle">
+              <h2>雲端同步（Google Sheet / Apps Script）</h2>
+              <div class="tag">網購平台模式</div>
+            </div>
+
+            <div class="catBlock">
+              <div class="hint" style="margin-bottom:8px;">
+                你只要把 <b>exec</b> 連結貼到「雲端基礎網址」，
+                會自動填入四個端點：getData / publishData / submitOrder / listOrders
+              </div>
+
+              <label>雲端基礎網址（貼 exec 連結即可）</label>
+              <input id="cloudBase" type="text" placeholder="https://script.google.com/macros/s/XXXX/exec" />
+
+              <div class="row" style="margin-top:10px;">
+                <div>
+                  <label>雲端資料端點（GET）</label>
+                  <input id="c-get" type="text" placeholder=".../exec?action=getData" />
+                </div>
+                <div>
+                  <label>雲端發佈端點（POST）</label>
+                  <input id="c-publish" type="text" placeholder=".../exec?action=publishData" />
+                </div>
+              </div>
+
+              <div class="row" style="margin-top:10px;">
+                <div>
+                  <label>雲端訂單提交端點（POST）</label>
+                  <input id="c-orderSubmit" type="text" placeholder=".../exec?action=submitOrder" />
+                </div>
+                <div>
+                  <label>雲端訂單列表端點（GET）</label>
+                  <input id="c-orderList" type="text" placeholder=".../exec?action=listOrders" />
+                </div>
+              </div>
+
+              <div style="margin-top:10px;">
+                <label>Token（可留空；若你 Apps Script 有驗證就填）</label>
+                <input id="c-token" type="text" placeholder="可選" />
+              </div>
+
+              <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
+                <button class="btnSecondary btnSmall" id="btnSaveCloud" type="button">儲存雲端設定</button>
+                <button class="btnSecondary btnSmall" id="btnSyncCloud" type="button">從雲端同步</button>
+                <button class="btnSecondary btnSmall" id="btnPublishCloud" type="button">把本機商品/設定發佈到雲端</button>
+                <label style="display:flex; align-items:center; gap:8px; margin:0;">
+                  <input id="autoPublish" type="checkbox" />
+                  <span class="mini">自動發佈（後台每次改動就推雲端）</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="sectionTitle">
+              <h2>匯款資訊設定</h2>
+              <div class="hint">前台完成頁會即時顯示</div>
+            </div>
+
+            <div class="catBlock">
+              <label>匯款帳戶文字資訊（可多行）</label>
+              <textarea id="remitText" placeholder="例如：銀行：XX銀行\n戶名：聚久屋蔬食坊\n帳號：123-456-789"></textarea>
+
+              <div style="margin-top:10px;">
+                <label>匯款 QR Code 圖片上傳</label>
+                <input id="remitQR" type="file" accept="image/*" />
+              </div>
+
+              <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
+                <button class="btnSecondary btnSmall" id="btnSaveSettings" type="button">儲存匯款設定</button>
+              </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="sectionTitle">
+              <h2>訂單後台</h2>
+              <div class="hint">可同步雲端訂單、單筆刪除、匯出 CSV</div>
+            </div>
+
+            <div class="catBlock">
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button class="btnSecondary btnSmall" id="btnSyncOrders" type="button">從雲端拉取訂單列表</button>
+                <button class="btnSecondary btnSmall" id="btnExportCSV" type="button">匯出 CSV（UTF-8）</button>
+                <button class="btnSecondary btnSmall btnDanger" id="btnClearLocalOrders" type="button">清空本機訂單</button>
+              </div>
+              <div class="hint" style="margin-top:10px;">
+                ※ 匯出 CSV 會加 BOM 避免 Excel 中文亂碼。<br>
+                ※ 客戶端不下載檔案，僅後台匯出使用。
+              </div>
+
+              <div style="margin-top:12px;" id="adminOrders"></div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="sectionTitle">
+              <h2>Debug 驗收面板</h2>
+              <div class="tag">按新增必變</div>
+            </div>
+
+            <div class="debugBox">
+              <div class="debugGrid">
+                <div>jjw_products_v1 筆數：<b id="dbg-count">0</b></div>
+                <div>最後本機寫入：<b id="dbg-localAt">-</b></div>
+                <div>雲端 updatedAt：<b id="dbg-cloudAt">-</b></div>
+                <div>最近新增：<b id="dbg-last">-</b></div>
+              </div>
+
+              <div style="margin-top:10px;">
+                <details>
+                  <summary>顯示 jjw_products_v1 原始 JSON</summary>
+                  <textarea id="dbg-json" class="debugJson" readonly></textarea>
+                </details>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div><!-- wrap -->
+
+  <div class="bottomBar">
+    <div class="bottomInner">
+      <div class="totalBox">
+        <div class="t1">總金額（即時）</div>
+        <div class="t2" id="totalText">$0</div>
+      </div>
+      <button class="btnSecondary" id="btnGoAdmin" type="button" style="display:none;">後台</button>
+
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+  /** =========================
+   *  0) Keys / constants
+   * ========================= */
+  const KEYS = {
+    PRODUCTS: "jjw_products_v1",
+    ORDERS: "jjw_orders_v1",
+    SETTINGS: "jjw_settings_v1",
+    INITIALIZED: "jjw_initialized_v1",
+
+    CLOUDCFG: "jjw_cloudcfg_v1",
+    META: "jjw_meta_v1",
+    ORDERSEQ: "jjw_order_seq_v1",
+    DIRTY: "jjw_dirty_v1"
+  };
+
+  const ADMIN_PASSWORD = "2026jjw";
+  const CATEGORIES = ["團圓限定組合", "幸福加購專區", "新春單品料理"];
+
+  let cart = {};               // {productId: qty}
+  let editingId = null;        // product id
+  let brandTapCount = 0;
+  let brandTapTimer = null;
+
+  /** =========================
+   *  1) Utilities
+   * ========================= */
+  function toast(msg){
+    const el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    setTimeout(()=>el.classList.remove("show"), 1600);
+  }
+
+  function money(n){
+    const v = Number(n || 0);
+    return "$" + v.toLocaleString("zh-Hant");
+  }
+  function nowIso(){ return new Date().toISOString(); }
+
+  function safeJsonParse(s, fallback){
+    try{ return JSON.parse(s); }catch(e){ return fallback; }
+  }
+  function escapeHtml(s){
+    return String(s ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;" }[m]));
+  }
+
+  function isoToMs(iso){
+    if(!iso) return 0;
+    const t = Date.parse(iso);
+    return isFinite(t) ? t : 0;
+  }
+
+  function setMeta(patch){
+    const m = safeJsonParse(localStorage.getItem(KEYS.META) || "{}", {});
+    Object.assign(m, patch);
+    localStorage.setItem(KEYS.META, JSON.stringify(m));
+  }
+  function getMeta(){
+    return safeJsonParse(localStorage.getItem(KEYS.META) || "{}", {});
+  }
+
+  function setDirty(v){
+    localStorage.setItem(KEYS.DIRTY, v ? "1" : "0");
+  }
+  function isDirty(){
+    return localStorage.getItem(KEYS.DIRTY) === "1";
+  }
+
+  /** =========================
+   *  2) Data layer (single source)
+   * ========================= */
+  function loadProducts(){
+    const arr = safeJsonParse(localStorage.getItem(KEYS.PRODUCTS) || "[]", []);
+    return Array.isArray(arr) ? arr : [];
+  }
+  function saveProducts(products){
+    localStorage.setItem(KEYS.PRODUCTS, JSON.stringify(products));
+    setMeta({ lastLocalWriteAt: nowIso() });
+    setDirty(true);
+  }
+
+  function loadSettings(){
+    const s = safeJsonParse(localStorage.getItem(KEYS.SETTINGS) || "{}", {});
+    return (s && typeof s === "object") ? s : {};
+  }
+  function saveSettings(s){
+    localStorage.setItem(KEYS.SETTINGS, JSON.stringify(s || {}));
+    setMeta({ lastLocalWriteAt: nowIso() });
+    setDirty(true);
+  }
+
+  function loadOrders(){
+    const arr = safeJsonParse(localStorage.getItem(KEYS.ORDERS) || "[]", []);
+    return Array.isArray(arr) ? arr : [];
+  }
+  function saveOrders(orders){
+    localStorage.setItem(KEYS.ORDERS, JSON.stringify(orders));
+    setMeta({ lastLocalWriteAt: nowIso() });
+    // 訂單本機也算 dirty（代表有未同步）
+    setDirty(true);
+  }
+
+  function ensureInitialized(){
+    const inited = localStorage.getItem(KEYS.INITIALIZED);
+    if(inited) return;
+
+    // 第一次初始化：給空模板（不強塞商品，避免覆蓋你原本的）
+    localStorage.setItem(KEYS.PRODUCTS, JSON.stringify([]));
+    localStorage.setItem(KEYS.ORDERS, JSON.stringify([]));
+    localStorage.setItem(KEYS.SETTINGS, JSON.stringify({
+      remitText: "（請在後台設定匯款資訊）",
+      remitQR: ""
+    }));
+    localStorage.setItem(KEYS.INITIALIZED, "1");
+    setMeta({ lastLocalWriteAt: nowIso(), lastCloudUpdatedAt: "" });
+    setDirty(false);
+  }
+
+  /** =========================
+   *  3) Routing / Views
+   * ========================= */
+  function showView(name){
+    ["front","admin","success"].forEach(v=>{
+      document.getElementById("view-"+v).classList.toggle("active", v===name);
+    });
+  }
+
+  function goFront(){
+    showView("front");
+    renderAll();
+  }
+  function goAdmin(){
+    showView("admin");
+    renderAll();
+    // 自動捲到頂，避免手機看不到表單
+    window.scrollTo({top:0, behavior:"smooth"});
+  }
+  function goSuccess(){
+    showView("success");
+    // success 不需要 bottomBar 的總額按鈕功能，但保留顯示不影響
+    window.scrollTo({top:0, behavior:"smooth"});
+  }
+
+  /** =========================
+   *  4) Rendering
+   * ========================= */
+  function renderFrontProducts(products){
+    const wrap = document.getElementById("frontProducts");
+    if(!products.length){
+      wrap.innerHTML = `
+        <div class="catBlock">
+          <div class="catHead">
+            <div class="name">目前尚無商品</div>
+            <div class="tag">請到後台新增並發佈雲端</div>
+          </div>
+          <div class="hint">若你已發佈到雲端，請按右上角「從雲端同步」或重新整理。</div>
+        </div>
+      `;
+      return;
+    }
+
+    // group by category in fixed order
+    const grouped = {};
+    for(const c of CATEGORIES) grouped[c] = [];
+    for(const p of products){
+      if(grouped[p.category]) grouped[p.category].push(p);
+    }
+
+    const blocks = CATEGORIES.map(cat=>{
+      const list = grouped[cat];
+      if(!list.length) return "";
+const items = list.map(p=>{
+  const qty = cart[p.id] || 0;
+
+  const safeSrc = safeImgSrc(p.photoBase64);
+  const img = safeSrc ? `<img src="${escapeHtml(safeSrc)}" alt="">` : "";
+
+  const desc =
+    p.showDescription && p.description
+      ? `<div class="pdesc">${escapeHtml(p.description)}</div>`
+      : "";
+
+  return `
+    <div class="pitem" data-pid="${escapeHtml(p.id)}">
+      <div class="pimg">${img}</div>
+      <div class="pmeta">
+        <div class="pname">${escapeHtml(p.name)}</div>
+        <div class="pprice">${money(p.price)}</div>
+        ${desc}
+      </div>
+      <div class="qty">
+        <button class="qbtn" data-act="dec" type="button">－</button>
+        <div class="qnum" data-role="qty">${qty}</div>
+        <button class="qbtn" data-act="inc" type="button">＋</button>
+      </div>
+    </div>
+  `;
+}).join("");
+
+
+      return `
+        <div class="catBlock" data-cat="${escapeHtml(cat)}">
+          <div class="catHead">
+            <div class="name">${escapeHtml(cat)}</div>
+            <div class="tag">馬年限定・限量冷凍年菜</div>
+          </div>
+          <div class="plist">${items}</div>
+        </div>
+      `;
+    }).join("");
+
+    wrap.innerHTML = blocks || "";
+  }
+
+  function renderAdminProducts(products){
+    const el = document.getElementById("adminProducts");
+    if(!products.length){
+      el.innerHTML = `<div class="hint">尚無商品。請用上方表單新增。</div>`;
+      return;
+    }
+
+    // display by category with per-item up/down inside same category
+    const byCat = {};
+    for(const c of CATEGORIES) byCat[c] = [];
+    products.forEach((p, idx)=>{ if(byCat[p.category]) byCat[p.category].push({p, idx}); });
+
+    const html = CATEGORIES.map(cat=>{
+      const list = byCat[cat];
+      if(!list.length) return "";
+      const rows = list.map((it, inCatIdx)=>{
+        const p = it.p;
+        const globalIdx = it.idx;
+        const upDisabled = (inCatIdx===0) ? "disabled" : "";
+        const downDisabled = (inCatIdx===list.length-1) ? "disabled" : "";
+        return `
+          <tr>
+            <td style="width:14%;"><b>${escapeHtml(p.id)}</b><div class="mini">${escapeHtml(p.category)}</div></td>
+            <td>
+              <b>${escapeHtml(p.name)}</b>
+              <div class="mini">${money(p.price)}</div>
+              <div class="mini">${p.showDescription ? "描述：顯示" : "描述：不顯示"}</div>
+            </td>
+            <td style="width:26%;" class="mini">${escapeHtml((p.description||"").slice(0,80))}${(p.description||"").length>80?"…":""}</td>
+            <td style="width:20%;">
+              <div class="actions">
+                <button class="btnSecondary btnSmall" data-admin="edit" data-idx="${globalIdx}" type="button">編輯</button>
+                <button class="btnSecondary btnSmall btnDanger" data-admin="del" data-idx="${globalIdx}" type="button">刪除</button>
+              </div>
+            </td>
+            <td style="width:22%;">
+              <div class="actions">
+                <button class="btnSecondary btnSmall" data-admin="up" data-idx="${globalIdx}" ${upDisabled} type="button">上移</button>
+                <button class="btnSecondary btnSmall" data-admin="down" data-idx="${globalIdx}" ${downDisabled} type="button">下移</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      return `
+        <div class="catBlock" style="margin-bottom:12px;">
+          <div class="catHead">
+            <div class="name">${escapeHtml(cat)}</div>
+            <div class="tag">同分類內排序</div>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>ID / 分類</th>
+                <th>名稱 / 價格</th>
+                <th>描述（摘要）</th>
+                <th>操作</th>
+                <th>排序</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+      `;
+    }).join("");
+
+    el.innerHTML = html || "";
+  }
+
+  function updateTotal(){
+    const products = loadProducts();
+    let total = 0;
+    for(const pid in cart){
+      const qty = cart[pid] || 0;
+      if(qty<=0) continue;
+      const p = products.find(x=>x.id===pid);
+      if(p) total += (Number(p.price)||0) * qty;
+    }
+    document.getElementById("totalText").textContent = money(total);
+  }
+
+  function updateCloudModeLabel(){
+    const cfg = loadCloudCfg();
+    const has = !!(cfg.getUrl && cfg.publishUrl);
+    document.getElementById("cloudModeText").textContent = has ? "已設定" : "未設定";
+  }
+
+  function updateDebug(status, msg){
+    const products = loadProducts();
+    const meta = getMeta();
+    document.getElementById("dbg-count").textContent = String(products.length);
+    document.getElementById("dbg-localAt").textContent = meta.lastLocalWriteAt || "-";
+    document.getElementById("dbg-cloudAt").textContent = meta.lastCloudUpdatedAt || "-";
+    const last = products[products.length-1];
+    document.getElementById("dbg-last").textContent = last ? `${last.id} / ${last.category} / ${last.name} / ${last.price}` : "-";
+
+    const st = document.getElementById("dbg-status");
+    st.className = "";
+    st.textContent = status + (msg ? ("｜"+msg) : "");
+    if(status==="success") st.classList.add("ok");
+    else if(status==="failed") st.classList.add("fail");
+    else if(status==="processing") st.classList.add("proc");
+
+    document.getElementById("dbg-json").value = JSON.stringify(products, null, 2);
+  }
+
+  function renderAdminOrders(){
+    const wrap = document.getElementById("adminOrders");
+    const orders = loadOrders();
+    if(!orders.length){
+      wrap.innerHTML = `<div class="hint">目前沒有訂單。</div>`;
+      return;
+    }
+    const rows = orders.map((o, idx)=>{
+      const items = (o.items||[]).map(it=>`${escapeHtml(it.category)}｜${escapeHtml(it.name)}×${it.qty}`).join("<br>");
+      return `
+        <tr>
+          <td style="width:20%;"><b>${escapeHtml(o.oid||"")}</b><div class="mini">${escapeHtml(o.date||"")}</div></td>
+          <td style="width:18%;"><b>${escapeHtml(o.name||"")}</b><div class="mini">${escapeHtml(o.phone||"")}</div></td>
+          <td class="mini">${items}</td>
+          <td style="width:12%;"><b>${money(o.total||0)}</b></td>
+          <td style="width:12%;">
+            <button class="btnSecondary btnSmall btnDanger" type="button" data-orderdel="${idx}">刪除</button>
+          </td>
+        </tr>
+      `;
+    }).join("");
+    wrap.innerHTML = `
+      <table>
+        <thead><tr><th>訂單編號/時間</th><th>訂購人</th><th>內容</th><th>總金額</th><th>操作</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+    `;
+  }
+
+  function renderAll(){
+    const products = loadProducts();
+    renderFrontProducts(products);
+    renderAdminProducts(products);
+    updateTotal();
+    renderAdminOrders();
+    updateCloudModeLabel();
+    updateDebug("idle", "");
+  }
+
+  /** =========================
+   *  5) Image -> base64 (with optional compression) to avoid quota
+   * ========================= */
+  function fileToBase64Raw(file, timeoutMs=15000){
+    return new Promise((resolve, reject)=>{
+      const fr = new FileReader();
+      const t = setTimeout(()=>{ try{ fr.abort(); }catch(_){} reject(new Error("讀取圖片逾時（請換小一點的圖）")); }, timeoutMs);
+      fr.onerror = ()=>{ clearTimeout(t); reject(new Error("圖片讀取失敗")); };
+      fr.onload = ()=>{ clearTimeout(t); resolve(String(fr.result||"")); };
+      fr.readAsDataURL(file);
+    });
+  }
+
+  async function fileToBase64Compressed(file, {maxSide=900, quality=0.78, timeoutMs=18000}={}){
+    const dataUrl = await fileToBase64Raw(file, timeoutMs);
+    // 若不是圖片，直接回傳
+    if(!dataUrl.startsWith("data:image/")) return dataUrl;
+
+    const img = new Image();
+    const p = new Promise((resolve, reject)=>{
+      const t = setTimeout(()=>reject(new Error("圖片壓縮逾時（請換小一點的圖）")), timeoutMs);
+      img.onload = ()=>{
+        clearTimeout(t);
+        const w = img.naturalWidth || img.width;
+        const h = img.naturalHeight || img.height;
+        let nw=w, nh=h;
+        const scale = Math.min(1, maxSide / Math.max(w,h));
+        nw = Math.round(w*scale); nh = Math.round(h*scale);
+
+        const canvas = document.createElement("canvas");
+        canvas.width = nw; canvas.height = nh;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, nw, nh);
+
+        // 用 jpeg 壓縮（大幅減少容量）
+        const out = canvas.toDataURL("image/jpeg", quality);
+        resolve(out);
+      };
+      img.onerror = ()=>reject(new Error("圖片解析失敗"));
+    });
+    img.src = dataUrl;
+    return await p;
+  }
+
+  /** =========================
+   *  6) Cloud config + endpoints
+   * ========================= */
+  function loadCloudCfg(){
+    const cfg = safeJsonParse(localStorage.getItem(KEYS.CLOUDCFG) || "{}", {});
+    return (cfg && typeof cfg === "object") ? cfg : {};
+  }
+  function saveCloudCfg(cfg){
+    localStorage.setItem(KEYS.CLOUDCFG, JSON.stringify(cfg || {}));
+  }
+
+  function normalizeExecUrl(u){
+    u = String(u||"").trim();
+    if(!u) return "";
+    // 去掉尾巴多餘參數，只保留 .../exec
+    const i = u.indexOf("/exec");
+    if(i>=0) return u.slice(0, i+5);
+    return u;
+  }
+
+  function buildEndpointsFromBase(baseExec){
+    const exec = normalizeExecUrl(baseExec);
+    if(!exec) return { getUrl:"", publishUrl:"", orderSubmitUrl:"", orderListUrl:"" };
+    const join = (action)=> exec + (exec.includes("?") ? "&" : "?") + "action=" + encodeURIComponent(action);
+    return {
+      getUrl: join("getData"),
+      publishUrl: join("publishData"),
+      orderSubmitUrl: join("submitOrder"),
+      orderListUrl: join("listOrders")
+    };
+  }
+
+  /** =========================
+   *  7) Cloud sync / publish (avoid products=% JSON bug)
+   * ========================= */
+  async function cloudGetData(){
+    const cfg = loadCloudCfg();
+    if(!cfg.getUrl) throw new Error("未設定雲端資料端點（GET）");
+    const url = cfg.getUrl + (cfg.getUrl.includes("?") ? "&" : "?") + "_ts=" + Date.now();
+    const res = await fetch(url, { method:"GET", cache:"no-store" });
+    if(!res.ok) throw new Error("GET 失敗 HTTP " + res.status);
+    const data = await res.json();
+    return data;
+  }
+
+  async function syncFromCloud({showAlert=false, forceOverwrite=false}={}){
+    const cfg = loadCloudCfg();
+    if(!cfg.getUrl){
+      if(showAlert) alert("尚未設定雲端 GET 端點");
+      return;
+    }
+
+    try{
+      updateDebug("processing", "syncing cloud...");
+      const data = await cloudGetData();
+
+      const cloudUpdatedAt = data.updatedAt || data.lastUpdatedAt || data.updated || "";
+      if(cloudUpdatedAt) setMeta({ lastCloudUpdatedAt: cloudUpdatedAt });
+
+      const localProducts = loadProducts();
+      const meta = getMeta();
+      const localMs = isoToMs(meta.lastLocalWriteAt);
+      const cloudMs = isoToMs(cloudUpdatedAt);
+
+      // 防止你「回首頁商品消失」：本機比較新 or 有 dirty → 不覆蓋
+      if(!forceOverwrite){
+        if(isDirty()){
+          updateDebug("success", "localDirty=true skip overwrite");
+          renderAll();
+          if(showAlert) alert("同步完成：偵測到本機有未發佈變更，已避免被雲端覆蓋。\n\n若要讓別人看到，請按「把本機商品/設定發佈到雲端」。");
+          return;
+        }
+        if(localMs && cloudMs && localMs > cloudMs){
+          updateDebug("success", "local newer skip overwrite");
+          renderAll();
+          if(showAlert) alert("同步完成：本機資料較新，已避免被雲端覆蓋。\n\n若要讓別人看到，請按「把本機商品/設定發佈到雲端」。");
+          return;
+        }
+        if(Array.isArray(data.products) && data.products.length===0 && localProducts.length>0){
+          updateDebug("success", "cloud empty skip overwrite");
+          renderAll();
+          if(showAlert) alert("同步完成：雲端目前是空的，已避免覆蓋本機。\n\n請按「把本機商品/設定發佈到雲端」。");
+          return;
+        }
+      }
+
+      if(Array.isArray(data.products)){
+        localStorage.setItem(KEYS.PRODUCTS, JSON.stringify(data.products));
+        setDirty(false); // 覆蓋後視為已同步
+      }
+      if(data.settings && typeof data.settings === "object"){
+        localStorage.setItem(KEYS.SETTINGS, JSON.stringify(data.settings));
+        setDirty(false);
+      }
+      if(Array.isArray(data.orders)){
+        // 可選：若雲端也回傳訂單，就覆蓋本機訂單以便後台看
+        localStorage.setItem(KEYS.ORDERS, JSON.stringify(data.orders));
+      }
+
+      updateDebug("success", "synced from cloud");
+      renderAll();
+      if(showAlert) alert("已從雲端同步最新資料。");
+
+    }catch(e){
+      console.error(e);
+      updateDebug("failed", e.message || "sync failed");
+      renderAll();
+      if(showAlert) alert("雲端同步失敗：" + (e.message||"未知錯誤") + "\n\n將使用本機資料顯示。");
+    }
+  }
+
+
+async function postJsonCompat(url, payload){
+  const isHtmlLike = (s)=> /<!doctype html|<html|ServiceLogin|accounts\.google\.com/i.test(String(s||""));
+  const tryA = async ()=>{
+    const res = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload),
+      cache: "no-store"
+    });
+    const text = await res.text().catch(()=> "");
+    return { res, text, mode: "A:text/plain" };
+  };
+
+  const tryB = async ()=>{
+    const body = "payload=" + encodeURIComponent(JSON.stringify(payload));
+    const res = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded;charset=utf-8" },
+      body,
+      cache: "no-store"
+    });
+    const text = await res.text().catch(()=> "");
+    return { res, text, mode: "B:form-urlencoded" };
+  };
+
+  // 先跑 A，不行再跑 B
+  let out = await tryA();
+  if(!out.res.ok){
+    const out2 = await tryB();
+    if(out2.res.ok) out = out2;
+  }
+
+  // ✅ 解析回應：必須是 JSON，否則視為失敗（避免「200 HTML 假成功」）
+  let json = null;
+  try{ json = JSON.parse(out.text || ""); }catch(_){}
+
+  const okHttp = out.res.ok;
+  const okJson = !!(json && typeof json === "object");
+  const okFlag = okJson ? (json.ok !== false) : false;
+
+  // 如果回 HTML / 非 JSON，就直接標記失敗，讓 publishToCloud 進 catch
+  if(okHttp && (!okJson || isHtmlLike(out.text))){
+    return {
+      ok: false,
+      status: out.res.status,
+      text: out.text,
+      json: null,
+      mode: out.mode,
+      reason: "non-json-response"
+    };
+  }
+
+  return {
+    ok: okHttp && okFlag,
+    status: out.res.status,
+    text: out.text,
+    json,
+    mode: out.mode,
+    reason: okHttp ? (okFlag ? "ok" : "json-ok-false") : "http-not-ok"
+  };
+}
+
+async function publishToCloud(){
+  const cfg = loadCloudCfg();
+  if(!cfg.publishUrl) return alert("尚未設定雲端發佈端點（POST）");
+  if(!cfg.getUrl) return alert("尚未設定雲端資料端點（GET），無法做發佈後驗證");
+
+  // ✅ 防呆：POST/GET 必須是同一個 /exec（同一個 deployment）
+  const pubExec = normalizeExecUrl(cfg.publishUrl);
+  const getExec = normalizeExecUrl(cfg.getUrl);
+  if(pubExec && getExec && pubExec !== getExec){
+    alert(
+      "⚠️ 你目前填的雲端端點不是同一個部署（exec）。\n\n" +
+      "publishUrl exec：\n" + pubExec + "\n\n" +
+      "getUrl exec：\n" + getExec + "\n\n" +
+      "請回到後台設定，確保兩者是同一條 Apps Script 部署的 /exec。"
+    );
+    return;
+  }
+
+  const products = loadProducts();
+  const settings = loadSettings();
+
+  const payload = {
+    products,
+    settings,
+    updatedAt: nowIso(),
+    token: cfg.token || ""
+  };
+
+  // ========= ✅ 新增：payload 大小檢查（最常見是 base64 圖片爆掉） =========
+  const jsonStr = JSON.stringify(payload);
+  const bytes = new Blob([jsonStr]).size; // byte
+  const mb = (bytes / (1024*1024));
+
+  // 你可以依你的 Apps Script 實際狀況調整門檻；先用 4.5MB 當保守值
+  const LIMIT_MB = 4.5;
+
+  // 把每個商品的圖片大小估算出來，幫你找「哪一個商品最肥」
+  const imgSizes = (Array.isArray(products) ? products : []).map((p, idx)=>{
+    const img = (p && (p.photoBase64 || p.photo || p.image || p.img)) || "";
+    const name = (p && (p.name || p.title || p.productName)) || ("#"+(idx+1));
+    const len = (typeof img === "string") ? img.length : 0;
+    // base64 字串長度不是 byte，但足夠做「相對大小」判斷
+    return { idx, name, len };
+  }).sort((a,b)=> b.len - a.len);
+
+  const topImgs = imgSizes.slice(0, 5).filter(x=> x.len > 0);
+  const topImgsText = topImgs.length
+    ? topImgs.map(x=> `- ${x.name}（第${x.idx+1}筆）：base64 長度 ${x.len.toLocaleString()}`).join("\n")
+    : "(沒有圖片欄位或全部空白)";
+
+  if(mb > LIMIT_MB){
+    alert(
+      "⚠️ 發佈中止：本次資料太大，雲端很可能寫不進去。\n\n" +
+      `payload 約 ${mb.toFixed(2)} MB（門檻 ${LIMIT_MB} MB）\n\n` +
+      "最肥的商品圖片（前5名）：\n" + topImgsText + "\n\n" +
+      "請做其一再重試：\n" +
+      "1) 新增/編輯商品時務必開啟『圖片壓縮』\n" +
+      "2) 重新上傳更小的圖片（建議 <= 800~1200px）\n" +
+      "3) 若你一定要超大圖：圖片不要存 base64，改用外部圖片網址（雲端只存 URL）"
+    );
+    return;
+  }
+  // ========= ✅ 新增結束 =========
+
+  const sleep = (ms)=> new Promise(r=>setTimeout(r, ms));
+
+  try{
+    updateDebug("processing", "publishing...");
+
+    // 1) 發佈（POST）
+    const r = await postJsonCompat(cfg.publishUrl, payload);
+
+    if(!r.ok){
+      // 額外把回應模式/原因帶出來（幫你判斷是 Apps Script 沒吃到 payload 還是回了 HTML）
+      throw new Error(
+        "POST 失敗 HTTP " + r.status +
+        (r.reason ? ("｜reason=" + r.reason) : "") +
+        (r.mode ? ("｜mode=" + r.mode) : "") +
+        (r.text ? ("｜"+String(r.text).slice(0,200)) : "")
+      );
+    }
+
+    // 2) Apps Script 若有回 JSON，且回 ok=false → 視為失敗
+    if(r.json && r.json.ok === false){
+      throw new Error(r.json.message || "雲端回應 ok=false（未寫入成功）");
+    }
+
+    // 3) 發佈後 GET 驗證（重試）
+    updateDebug("processing", "verifying getData...");
+
+    const localCount = products.length;
+    const localMs = isoToMs(payload.updatedAt);
+
+    let cloudProducts = [];
+    let cloudUpdatedAt = "";
+    let cloudMs = 0;
+
+    const delays = [0, 300, 600, 1200, 2000, 3000];
+
+    for(let i=0; i<delays.length; i++){
+      if(delays[i] > 0) await sleep(delays[i]);
+
+      const data = await cloudGetData();
+      cloudProducts = Array.isArray(data.products) ? data.products : [];
+      cloudUpdatedAt = data.updatedAt || data.lastUpdatedAt || data.updated || "";
+      cloudMs = isoToMs(cloudUpdatedAt);
+
+      const timeOk = (!!cloudUpdatedAt && cloudMs >= (localMs - 2000)); // 允許 2 秒誤差
+      const countOk = (cloudProducts.length >= localCount);
+
+      if(timeOk || countOk) break;
+    }
+
+    const timeOkFinal = (!!cloudUpdatedAt && cloudMs >= (localMs - 2000));
+    const countOkFinal = (cloudProducts.length >= localCount);
+
+    if(!timeOkFinal && !countOkFinal){
+      updateDebug("failed", "published but getData not updated");
+      alert(
+        "⚠️ 發佈已送出，但 getData 在多次重試後仍沒反映最新資料。\n\n" +
+        "本機商品數量：" + localCount + "\n" +
+        "雲端商品數量：" + cloudProducts.length + "\n" +
+        "本次 updatedAt：" + payload.updatedAt + "\n" +
+        "雲端 updatedAt：" + (cloudUpdatedAt || "(沒有回傳)") + "\n\n" +
+        `payload 約 ${mb.toFixed(2)} MB（門檻 ${LIMIT_MB} MB）\n` +
+        "最肥的商品圖片（前5名）：\n" + topImgsText + "\n\n" +
+        "✅ 若 payload 不大仍失敗：幾乎可判定是 Apps Script 端 publishData 沒寫入。\n" +
+        "請優先檢查：\n" +
+        "1) Apps Script publishData 是否真的把 payload 寫入（products/settings/updatedAt）\n" +
+        "2) doPost(e) 是否正確讀到 e.postData.contents 或 e.parameter.payload\n" +
+        "3) 是否『重新部署新版本』且 exec 連結就是該版本\n"
+      );
+      return;
+    }
+
+    // 4) 視為成功
+    setDirty(false);
+    setMeta({ lastCloudUpdatedAt: cloudUpdatedAt || payload.updatedAt });
+
+    updateDebug("success", "published & verified");
+    alert("✅ 已成功發佈到雲端，且 getData 已驗證更新完成。\n\n其他人重新整理（或按從雲端同步）即可看到最新商品/設定。");
+
+  }catch(e){
+    console.error(e);
+    updateDebug("failed", e.message || "publish failed");
+    alert(
+      "雲端發佈失敗：" + (e.message||"未知錯誤") + "\n\n" +
+      "常見原因：\n" +
+      "1) Apps Script 沒部署為『網路應用程式』\n" +
+      "2) 存取權不是『任何人』\n" +
+      "3) 改了程式碼但沒有『重新部署新版本』\n"
+    );
+  }
+}
+
+
+
+
+  async function postOrderToCloud(order){
+    const cfg = loadCloudCfg();
+    if(!cfg.orderSubmitUrl) return {ok:false, msg:"未設定雲端訂單提交端點"};
+
+    const payload = { order, token: cfg.token || "" };
+    try{
+      // 同樣用 text/plain
+      const res = await fetch(cfg.orderSubmitUrl, {
+        method:"POST",
+        headers: { "Content-Type":"text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+      let text = "";
+      try{ text = await res.text(); }catch(_){}
+      if(!res.ok) throw new Error("HTTP " + res.status + (text?("｜"+text.slice(0,200)):""));
+      try{
+        const out = JSON.parse(text || "{}");
+        if(out && out.ok === false) throw new Error(out.message || "雲端回應失敗");
+      }catch(_){}
+      return {ok:true, msg:"雲端已收單"};
+    }catch(e){
+      return {ok:false, msg:e.message || "network"};
+    }
+  }
+
+  async function syncOrdersFromCloud(){
+    const cfg = loadCloudCfg();
+    if(!cfg.orderListUrl) return alert("尚未設定雲端訂單列表端點（GET）");
+    try{
+      updateDebug("processing", "loading orders...");
+      const url = cfg.orderListUrl + (cfg.orderListUrl.includes("?") ? "&" : "?") + "_ts=" + Date.now();
+      const res = await fetch(url, { method:"GET", cache:"no-store" });
+      if(!res.ok) throw new Error("HTTP " + res.status);
+      const data = await res.json();
+      if(!Array.isArray(data.orders)) throw new Error("雲端回傳格式錯誤（缺少 orders 陣列）");
+      localStorage.setItem(KEYS.ORDERS, JSON.stringify(data.orders));
+      updateDebug("success", "orders synced");
+      renderAll();
+      alert("已從雲端拉取訂單列表（本機後台可查看）。");
+    }catch(e){
+      console.error(e);
+      updateDebug("failed", e.message);
+      renderAll();
+      alert("拉取雲端訂單失敗：" + e.message);
+    }
+  }
+
+  /** =========================
+   *  8) Front interactions (+ / - quantity) with event delegation
+   * ========================= */
+  document.getElementById("frontProducts").addEventListener("click", (e)=>{
+    const btn = e.target.closest("button");
+    if(!btn) return;
+    const act = btn.getAttribute("data-act");
+    if(!act) return;
+
+    const item = btn.closest(".pitem");
+    if(!item) return;
+    const pid = item.getAttribute("data-pid");
+    if(!pid) return;
+
+    const cur = Number(cart[pid] || 0);
+    if(act==="inc") cart[pid] = cur + 1;
+    if(act==="dec") cart[pid] = Math.max(0, cur - 1);
+
+    // update item qty text quickly + then total
+    const qEl = item.querySelector('[data-role="qty"]');
+    if(qEl) qEl.textContent = String(cart[pid] || 0);
+    updateTotal();
+  });
+
+  // Phone input: digits only
+  document.getElementById("order-phone").addEventListener("input", (e)=>{
+    e.target.value = e.target.value.replace(/[^\d]/g, "");
+  });
+
+  /** =========================
+   *  9) Admin CRUD + sorting (must follow load→update→save→render)
+   * ========================= */
+  function clearForm(){
+    document.getElementById("pCategory").value = "";
+    document.getElementById("pName").value = "";
+    document.getElementById("pPrice").value = "";
+    document.getElementById("pDesc").value = "";
+    document.getElementById("pShowDesc").value = "false";
+    document.getElementById("pPhoto").value = "";
+    document.getElementById("btnCancelEdit").style.display = "none";
+    document.getElementById("btnAddProduct").textContent = "新增商品";
+    editingId = null;
+  }
+
+  function fillForm(p){
+    document.getElementById("pCategory").value = p.category || "";
+    document.getElementById("pName").value = p.name || "";
+    document.getElementById("pPrice").value = String(p.price ?? "");
+    document.getElementById("pDesc").value = p.description || "";
+    document.getElementById("pShowDesc").value = p.showDescription ? "true" : "false";
+    document.getElementById("pPhoto").value = "";
+    document.getElementById("btnCancelEdit").style.display = "inline-block";
+    document.getElementById("btnAddProduct").textContent = "更新商品";
+  }
+
+  document.getElementById("btnCancelEdit").addEventListener("click", ()=>{
+    clearForm();
+    toast("已取消編輯");
+  });
+
+  document.getElementById("productForm").addEventListener("submit", async (e)=>{
+    e.preventDefault();
+
+    const btn = document.getElementById("btnAddProduct");
+    const oldText = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = "處理中…";
+    updateDebug("processing", "saving product...");
+
+    try{
+      const cat = document.getElementById("pCategory").value.trim();
+      const name = document.getElementById("pName").value.trim();
+      const priceRaw = document.getElementById("pPrice").value.trim();
+      const desc = document.getElementById("pDesc").value || "";
+      const showDesc = (document.getElementById("pShowDesc").value === "true");
+      const file = document.getElementById("pPhoto").files[0] || null;
+
+      if(!cat || !CATEGORIES.includes(cat)) throw new Error("分類必填且僅限三分類");
+      if(!name) throw new Error("名稱必填");
+      const price = Number(priceRaw);
+      if(!isFinite(price) || price < 0) throw new Error("價格必須為有效數字");
+
+      // 讀照片（可壓縮），避免容量爆掉 / >5筆卡住
+      let photoBase64 = "";
+      if(file){
+        const compressOn = (document.getElementById("pCompress").value === "on");
+        const q = Number(document.getElementById("pQuality").value || 0.78);
+        if(compressOn){
+          photoBase64 = await fileToBase64Compressed(file, { maxSide: 900, quality: q, timeoutMs: 18000 });
+        }else{
+          photoBase64 = await fileToBase64Raw(file, 15000);
+        }
+      }
+
+      // 1) load
+      const products = loadProducts();
+
+      if(editingId){
+        // 2) update
+        const idx = products.findIndex(p=>p.id===editingId);
+        if(idx<0) throw new Error("找不到要編輯的商品");
+        const keepPhoto = products[idx].photoBase64 || "";
+        products[idx] = {
+          ...products[idx],
+          category: cat,
+          name,
+          price,
+          description: desc,
+          showDescription: showDesc,
+          photoBase64: photoBase64 || keepPhoto
+        };
+        // 3) save
+        saveProducts(products);
+        // 4) render
+        renderAll();
+        updateDebug("success", "edited product");
+
+        clearForm();
+        toast("已更新商品（本機已生效）");
+
+      }else{
+        // add
+        const id = (crypto && crypto.randomUUID) ? crypto.randomUUID() : ("P"+Date.now()+"-"+Math.random().toString(16).slice(2));
+        const newProduct = {
+          id,
+          category: cat,
+          name,
+          price,
+          description: desc,
+          showDescription: showDesc,
+          photoBase64
+        };
+        // 2) push
+        products.push(newProduct);
+        // 3) save
+        saveProducts(products);
+        // 4) render
+        renderAll();
+        updateDebug("success", "added product");
+        clearForm();
+        toast("已新增商品（本機已生效）");
+      }
+
+      // Auto publish if enabled (do not block UI)
+      if(document.getElementById("autoPublish").checked){
+        publishToCloud();
+      }
+
+    }catch(err){
+      console.error(err);
+      updateDebug("failed", err.message || "error");
+      alert(err.message || "新增/更新失敗");
+    }finally{
+      btn.disabled = false;
+      btn.textContent = oldText;
+    }
+  });
+
+  // Admin product actions (edit/del/up/down) via delegation
+  document.getElementById("adminProducts").addEventListener("click", (e)=>{
+    const btn = e.target.closest("button");
+    if(!btn) return;
+    const act = btn.getAttribute("data-admin");
+    const idxRaw = btn.getAttribute("data-idx");
+    if(!act || idxRaw===null) return;
+    const idx = Number(idxRaw);
+
+    // 1) load
+    const products = loadProducts();
+    const item = products[idx];
+    if(!item) return;
+
+    if(act==="edit"){
+      editingId = item.id;
+      fillForm(item);
+      toast("進入編輯模式");
+      return;
+    }
+
+    if(act==="del"){
+      if(!confirm("確定刪除商品？（會立即影響前台）")) return;
+      // 2) splice
+      products.splice(idx,1);
+      // 3) save
+      saveProducts(products);
+      // 4) render
+      renderAll();
+      updateDebug("success", "deleted product");
+      if(document.getElementById("autoPublish").checked) publishToCloud();
+      return;
+    }
+
+    // sorting within same category: swap with nearest same-category product
+    const cat = item.category;
+    if(act==="up"){
+      // find previous same category
+      let j = idx - 1;
+      while(j>=0 && products[j].category !== cat) j--;
+      if(j<0) return;
+      // 2) swap
+      [products[j], products[idx]] = [products[idx], products[j]];
+      // 3) save
+      saveProducts(products);
+      // 4) render
+      renderAll();
+      updateDebug("success", "moved up");
+      if(document.getElementById("autoPublish").checked) publishToCloud();
+      return;
+    }
+    if(act==="down"){
+      let j = idx + 1;
+      while(j<products.length && products[j].category !== cat) j++;
+      if(j>=products.length) return;
+      [products[j], products[idx]] = [products[idx], products[j]];
+      saveProducts(products);
+      renderAll();
+      updateDebug("success", "moved down");
+      if(document.getElementById("autoPublish").checked) publishToCloud();
+      return;
+    }
+  });
+
+  /** =========================
+   *  10) Orders: submit / success page (no customer download)
+   * ========================= */
+  function nextOrderId(){
+    const now = new Date();
+    const y = now.getFullYear();
+    const m = String(now.getMonth()+1).padStart(2,"0");
+    const d = String(now.getDate()).padStart(2,"0");
+    const ymd = ""+y+m+d;
+
+    const seq = safeJsonParse(localStorage.getItem(KEYS.ORDERSEQ) || "{}", {});
+    const last = (seq[ymd] || 0) + 1;
+    seq[ymd] = last;
+    localStorage.setItem(KEYS.ORDERSEQ, JSON.stringify(seq));
+    return ymd + "-" + String(last).padStart(4,"0");
+  }
+
+  function buildOrder(){
+    const name = document.getElementById("order-name").value.trim();
+    const phone = document.getElementById("order-phone").value.trim();
+
+    if(!name) throw new Error("請填寫姓名。");
+    if(!/^[0-9]{9,}$/.test(phone)) throw new Error("請填寫正確的電話（至少9碼數字）。");
+
+    const products = loadProducts();
+    const items = [];
+    let total = 0;
+
+    for(const pid in cart){
+      const qty = Number(cart[pid] || 0);
+      if(qty<=0) continue;
+      const p = products.find(x=>x.id===pid);
+      if(!p) continue;
+      const price = Number(p.price)||0;
+      const subtotal = price * qty;
+      items.push({
+        category: p.category,
+        name: p.name,
+        price,
+        qty,
+        subtotal
+      });
+      total += subtotal;
+    }
+
+    if(items.length===0) throw new Error("所有商品數量皆為 0，請先選擇商品。");
+
+    const dt = new Date();
+    const dateStr = dt.getFullYear()+"-"+String(dt.getMonth()+1).padStart(2,"0")+"-"+String(dt.getDate()).padStart(2,"0")+" "+
+                    String(dt.getHours()).padStart(2,"0")+":"+String(dt.getMinutes()).padStart(2,"0");
+
+    const oid = nextOrderId();
+
+    return {
+      oid,
+      name,
+      phone,
+      items,
+      total,
+      date: dateStr
+    };
+  }
+
+ function safeImgSrc(src){
+  src = String(src || "").trim();
+  if(!src) return "";
+  // 允許 base64 圖片
+  if(src.startsWith("data:image/")) return src;
+
+  // 允許 http/https（若你希望更嚴格，可只留 https）
+  try{
+    const u = new URL(src, location.href);
+    if(u.protocol === "https:" || u.protocol === "http:") return u.href;
+  }catch(_){}
+  return "";
+}
+
+function renderSuccess(order){
+  document.getElementById("succ-oid").textContent = "訂單編號：" + (order.oid || "-");
+
+  const lines = [];
+  lines.push(`<b>訂購人：</b>${escapeHtml(order.name)}　${escapeHtml(order.phone)}`);
+  lines.push(`<b>訂單時間：</b>${escapeHtml(order.date)}`);
+  lines.push(`<b>總金額：</b>${money(order.total)}`);
+  lines.push(`<br><b>訂單明細：</b>`);
+  lines.push(
+    `<div style="margin-top:6px;">` +
+    order.items.map(it=>{
+      return `・${escapeHtml(it.category)}｜${escapeHtml(it.name)}　${money(it.price)} × ${it.qty} ＝ <b>${money(it.subtotal)}</b>`;
+    }).join("<br>") +
+    `</div>`
+  );
+  document.getElementById("succ-details").innerHTML = lines.join("<br>");
+
+  const s = loadSettings();
+  document.getElementById("succ-remitText").textContent = s.remitText || "";
+
+  const wrap = document.getElementById("succ-qrWrap");
+  wrap.innerHTML = ""; // 清空，但不再插入任意 HTML
+
+  const qrSrc = safeImgSrc(s.remitQR);
+  if(qrSrc){
+    const img = document.createElement("img");
+    img.className = "qr";
+    img.alt = "匯款 QR Code";
+    img.src = qrSrc;
+    wrap.appendChild(img);
+  }else{
+    const div = document.createElement("div");
+    div.className = "hint";
+    div.textContent = "（尚未設定匯款 QR Code）";
+    wrap.appendChild(div);
+  }
+}
+
+
+  document.getElementById("btn-submit-order").addEventListener("click", async ()=>{
+    const btn = document.getElementById("btn-submit-order");
+    btn.disabled = true;
+    btn.textContent = "送出中…";
+    try{
+      const order = buildOrder();
+
+      // 本機保存訂單（不包含照片與描述）
+      const orders = loadOrders();
+      orders.push(order);
+      saveOrders(orders);
+
+      // 雲端送單（失敗也不擋：本機仍保留，可後台再同步）
+      const cloudResult = await postOrderToCloud(order);
+      if(!cloudResult.ok){
+        console.warn("cloud order failed:", cloudResult.msg);
+      }
+
+      // Success page
+      renderSuccess(order);
+      goSuccess();
+
+      // lock avoid duplicate
+      cart = {};
+      renderAll();
+
+      if(!cloudResult.ok){
+        alert("訂單已在本機完成，但雲端送單失敗：\n" + cloudResult.msg + "\n\n你仍可在後台匯出/或稍後重試雲端。");
+      }
+
+    }catch(e){
+      alert(e.message || "送出失敗");
+    }finally{
+      btn.disabled = false;
+      btn.textContent = "送出訂單";
+    }
+  });
+
+  document.getElementById("btnBackToShop").addEventListener("click", ()=>{
+    goFront();
+  });
+
+  /** =========================
+   *  11) Settings save (remit text + QR base64)
+   * ========================= */
+  document.getElementById("btnSaveSettings").addEventListener("click", async ()=>{
+    try{
+      const s = loadSettings();
+      s.remitText = document.getElementById("remitText").value || "";
+
+      const f = document.getElementById("remitQR").files[0];
+      if(f){
+        // QR 也壓縮，避免容量爆
+        s.remitQR = await fileToBase64Compressed(f, { maxSide: 980, quality: 0.82, timeoutMs: 18000 });
+      }
+
+      saveSettings(s);
+      renderAll();
+      toast("匯款設定已儲存（本機）");
+
+      if(document.getElementById("autoPublish").checked){
+        publishToCloud();
+      }else{
+        alert("匯款設定已儲存（本機）。\n\n若要讓其他人也看到一致內容，請按：\n「把本機商品/設定發佈到雲端」");
+      }
+    }catch(e){
+      alert("儲存匯款設定失敗：" + e.message);
+    }
+  });
+
+  /** =========================
+   *  12) Orders admin actions
+   * ========================= */
+  document.getElementById("adminOrders").addEventListener("click", (e)=>{
+    const btn = e.target.closest("button");
+    if(!btn) return;
+    const idxRaw = btn.getAttribute("data-orderdel");
+    if(idxRaw===null) return;
+    const idx = Number(idxRaw);
+    const orders = loadOrders();
+    if(!orders[idx]) return;
+    if(!confirm("確定刪除此訂單？")) return;
+    orders.splice(idx,1);
+    saveOrders(orders);
+    renderAll();
+    toast("已刪除訂單（本機）");
+  });
+
+  document.getElementById("btnExportCSV").addEventListener("click", ()=>{
+    const orders = loadOrders();
+    if(!orders.length) return alert("目前沒有訂單可匯出。");
+
+    // 欄位：訂購人姓名/電話、分類、名稱、單價、數量、小計、總金額、訂單時間、訂單編號
+    const rows = [];
+    rows.push(["訂單編號","訂單時間","訂購人姓名","電話","分類","名稱","單價","數量","小計","總金額"].join(","));
+
+    for(const o of orders){
+      const base = [o.oid, o.date, o.name, o.phone];
+      for(const it of (o.items||[])){
+        rows.push([
+          ...base,
+          it.category, it.name, it.price, it.qty, it.subtotal, o.total
+        ].map(v => {
+          const s = String(v ?? "");
+          // CSV 轉義
+          if(/[,"\n]/.test(s)) return '"' + s.replace(/"/g,'""') + '"';
+          return s;
+        }).join(","));
+      }
+    }
+
+    const csv = "\uFEFF" + rows.join("\n"); // BOM 防亂碼
+    const blob = new Blob([csv], {type:"text/csv;charset=utf-8"});
+    const url = URL.createObjectURL(blob);
+
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "聚久屋_年菜訂單.csv";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  });
+
+  document.getElementById("btnClearLocalOrders").addEventListener("click", ()=>{
+    if(!confirm("確定清空本機訂單？（不影響雲端）")) return;
+    localStorage.setItem(KEYS.ORDERS, JSON.stringify([]));
+    renderAll();
+    toast("本機訂單已清空");
+  });
+
+  document.getElementById("btnSyncOrders").addEventListener("click", ()=>{
+    syncOrdersFromCloud();
+  });
+
+  /** =========================
+   *  13) Cloud UI
+   * ========================= */
+  function fillCloudInputsFromCfg(){
+    const cfg = loadCloudCfg();
+    document.getElementById("cloudBase").value = cfg.baseExec || "";
+    document.getElementById("c-get").value = cfg.getUrl || "";
+    document.getElementById("c-publish").value = cfg.publishUrl || "";
+    document.getElementById("c-orderSubmit").value = cfg.orderSubmitUrl || "";
+    document.getElementById("c-orderList").value = cfg.orderListUrl || "";
+    document.getElementById("c-token").value = cfg.token || "";
+  }
+
+  document.getElementById("cloudBase").addEventListener("input", ()=>{
+    const base = document.getElementById("cloudBase").value.trim();
+    const ep = buildEndpointsFromBase(base);
+    document.getElementById("c-get").value = ep.getUrl;
+    document.getElementById("c-publish").value = ep.publishUrl;
+    document.getElementById("c-orderSubmit").value = ep.orderSubmitUrl;
+    document.getElementById("c-orderList").value = ep.orderListUrl;
+  });
+
+  function isAllowedCloudUrl(u){
+  u = String(u || "").trim();
+  if(!u) return true; // 允許空（未設定）
+  try{
+    const x = new URL(u);
+    if(x.protocol !== "https:") return false;
+
+    // 你可依需求放寬/縮緊白名單
+    const host = x.hostname.toLowerCase();
+    const allowHosts = [
+      "script.google.com",
+      "script.googleusercontent.com"
+    ];
+    return allowHosts.includes(host);
+  }catch(_){
+    return false;
+  }
+}
+
+document.getElementById("btnSaveCloud").addEventListener("click", ()=>{
+  const baseExec = normalizeExecUrl(document.getElementById("cloudBase").value.trim());
+  const cfg = {
+    baseExec,
+    getUrl: document.getElementById("c-get").value.trim(),
+    publishUrl: document.getElementById("c-publish").value.trim(),
+    orderSubmitUrl: document.getElementById("c-orderSubmit").value.trim(),
+    orderListUrl: document.getElementById("c-orderList").value.trim(),
+    token: document.getElementById("c-token").value.trim()
+  };
+
+  // 驗證：只允許 https 且為 Google Apps Script 網域
+  const urlsToCheck = [cfg.baseExec, cfg.getUrl, cfg.publishUrl, cfg.orderSubmitUrl, cfg.orderListUrl];
+  const bad = urlsToCheck.find(u => !isAllowedCloudUrl(u));
+  if(bad){
+    alert("雲端網址格式不正確或非允許網域（僅允許 https://script.google.com / script.googleusercontent.com）。\n\n請檢查：\n" + bad);
+    return;
+  }
+
+  saveCloudCfg(cfg);
+  updateCloudModeLabel();
+  toast("雲端設定已儲存");
+  alert("雲端設定已儲存。\n\n下一步：\n1) 先按「從雲端同步」確認能看到 products\n2) 後台新增商品後按「把本機商品/設定發佈到雲端」");
+});
+
+
+  document.getElementById("btnSyncCloud").addEventListener("click", ()=>{
+    syncFromCloud({showAlert:true, forceOverwrite:false});
+  });
+  document.getElementById("btnPublishCloud").addEventListener("click", ()=>{
+    publishToCloud();
+  });
+
+  document.getElementById("btnManualSync").addEventListener("click", ()=>{
+    syncFromCloud({showAlert:true, forceOverwrite:false});
+  });
+
+  /** =========================
+   *  14) Init data (must require password)
+   * ========================= */
+  document.getElementById("btnInitData").addEventListener("click", ()=>{
+    if(!confirm("初始化資料會清空本機商品/設定/訂單，確定要做嗎？")) return;
+if(!adminPromptAndCheck()) return;
+
+    localStorage.removeItem(KEYS.PRODUCTS);
+    localStorage.removeItem(KEYS.SETTINGS);
+    localStorage.removeItem(KEYS.ORDERS);
+    localStorage.removeItem(KEYS.ORDERSEQ);
+    localStorage.removeItem(KEYS.META);
+    localStorage.removeItem(KEYS.DIRTY);
+    localStorage.removeItem(KEYS.INITIALIZED);
+    ensureInitialized();
+    cart = {};
+    clearForm();
+    renderAll();
+    alert("已初始化完成（本機）。\n若你要同步給其他人，請再按：把本機商品/設定發佈到雲端");
+  });
+
+  /** =========================
+   *  15) Navigation buttons
+   * ========================= */
+ function getAdminLock(){
+  const raw = sessionStorage.getItem("jjw_admin_lock") || "";
+  const ms = Number(raw || 0);
+  return Number.isFinite(ms) ? ms : 0;
+}
+function setAdminLock(untilMs){
+  sessionStorage.setItem("jjw_admin_lock", String(untilMs));
+}
+function getAdminFailCount(){
+  const raw = sessionStorage.getItem("jjw_admin_fail") || "0";
+  const n = Number(raw);
+  return Number.isFinite(n) ? n : 0;
+}
+function setAdminFailCount(n){
+  sessionStorage.setItem("jjw_admin_fail", String(n));
+}
+
+function adminPromptAndCheck(){
+  const now = Date.now();
+  const lockedUntil = getAdminLock();
+  if(lockedUntil && now < lockedUntil){
+    const sec = Math.ceil((lockedUntil - now)/1000);
+    alert(`後台暫時鎖定中，請 ${sec} 秒後再試。`);
+    return false;
+  }
+
+  const pw = prompt("輸入管理密碼：");
+  if(pw === ADMIN_PASSWORD){
+    setAdminFailCount(0);
+    setAdminLock(0);
+    return true;
+  }
+
+  // 失敗：累計次數，達 5 次鎖 60 秒
+  const fail = getAdminFailCount() + 1;
+  setAdminFailCount(fail);
+  if(fail >= 5){
+    setAdminLock(Date.now() + 60*1000);
+    alert("密碼錯誤次數過多，已鎖定 60 秒。");
+  }else{
+    alert("密碼錯誤");
+  }
+  return false;
+}
+
+
+  document.getElementById("btnReturnFront").addEventListener("click", ()=>{
+    // ✅ 你要求的：後台編輯完成後跳轉回預購單
+    goFront();
+  });
+
+  /** =========================
+   *  16) Hidden admin: tap brand 5 times within 3s
+   * ========================= */
+  document.getElementById("brandTapArea").addEventListener("click", ()=>{
+    brandTapCount++;
+    if(brandTapTimer) clearTimeout(brandTapTimer);
+    brandTapTimer = setTimeout(()=>{ brandTapCount=0; }, 3000);
+    if(brandTapCount >= 5){
+      brandTapCount = 0;
+      clearTimeout(brandTapTimer);
+      if(adminPromptAndCheck()){
+  goAdmin();
+}
+
+    }
+  });
+
+  /** =========================
+   *  17) Startup
+   * ========================= */
+  function loadSettingsToUI(){
+    const s = loadSettings();
+    document.getElementById("remitText").value = s.remitText || "";
+  }
+
+  async function startup(){
+    ensureInitialized();
+    fillCloudInputsFromCfg();
+    loadSettingsToUI();
+    updateCloudModeLabel();
+    renderAll();
+
+    // 若已設定雲端：前台/無痕啟動時自動同步一次（無痛看見商品）
+    const cfg = loadCloudCfg();
+    if(cfg.getUrl){
+      // 若本機沒有商品或不是 dirty，就自動 sync
+      const localHas = loadProducts().length > 0;
+      if(!localHas && !isDirty()){
+        await syncFromCloud({showAlert:false, forceOverwrite:true});
+      }else{
+        // 仍可背景同步但不覆蓋（避免你回首頁消失）
+        await syncFromCloud({showAlert:false, forceOverwrite:false});
+      }
+    }
+  }
+  startup();
+
+  </script>
+</body>
+</html>
